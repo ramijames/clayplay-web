@@ -1,0 +1,10 @@
+{
+  "name": "clayplay-website",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild site=src/main.js sculptor=src/sculptor.js --bundle --splitting --chunk-names=clay --minify --format=esm --legal-comments=linked --outdir=.",
+    "start": "esbuild site=src/main.js sculptor=src/sculptor.js --bundle --splitting --chunk-names=clay --format=esm --outdir=. --servedir=. --serve=127.0.0.1:4173"
+  },
+  "devDependencies": { "@fontsource-variable/nunito": "^5.2.0", "esbuild": "^0.25.0", "three": "0.162.0" }
+}

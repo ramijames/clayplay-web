@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ClayPlay: draw new friends</title>
+  <meta name="description" content="ClayPlay is a clay toy for iPad. Draw a shape, and it grows into a clay creature that walks, plays and makes friends.">
+  <meta name="theme-color" content="#efdcc0">
+  <link rel="icon" href="icon.png">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="preload" href="fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="site.css">
+  <link rel="modulepreload" href="clay.js">
+  <link rel="preload" href="palette.webp" as="image">
+  <noscript><style>#load { display: none; } .say > *, .lumps i, .tool { opacity: 1 !important; }</style></noscript>
+  <link rel="license" href="LICENSES.txt">
+</head>
+<body>
+  <canvas id="set" aria-label="Paper. Draw a shape with your finger or your mouse, and it grows into a clay creature."></canvas>
+  <canvas id="ink" aria-hidden="true"></canvas>
+  <div id="load" role="status" aria-label="Loading"><i class="shade"></i><i class="ball"><b></b><b></b><u></u></i></div>
+  <main>
+    <div class="say">
+      <button type="button" class="name" id="again" aria-label="ClayPlay. Play the start again"><span style="color:#e2452f">C</span><span style="color:#ee8420">l</span><span style="color:#e3a512">a</span><span style="color:#4f9f3a">y</span><span style="color:#3a86d8">P</span><span style="color:#7f4c98">l</span><span style="color:#ea6b96">a</span><span style="color:#e2452f">y</span></button>
+      <h1>Draw new friends</h1>
+      <p>ClayPlay is a clay toy for iPad. Draw a shape, and it grows into a creature that walks, plays and makes friends.</p>
+      <!-- Put the App Store address of ClayPlay in href when the app is in the store. -->
+      <a class="buy" id="buy" href="#">Buy on the App Store <span>$14.99</span></a>
+    </div>
+    <svg class="hint" id="hint" viewBox="0 0 240 300" aria-hidden="true">
+      <g class="dots"><path d="M70 128C40 60 58 18 80 18C104 18 106 70 106 104Q120 100 134 104C134 70 136 18 160 18C182 18 200 60 170 128C206 160 206 232 165 249Q120 262 75 249C34 232 34 160 70 128Z"/><path d="M95 262V292M145 262V292M36 192 12 164M204 192 228 164"/></g>
+      <text x="120" y="188">Draw me!</text>
+    </svg>
+    <div class="tools">
+      <div class="lumps" id="lumps" role="group" aria-label="Clay colors"></div>
+      <button type="button" class="tool" id="undo" aria-label="Undo" title="Undo" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 4.5 4 9l4.5 4.5M4.5 9H14a5.5 5.5 0 0 1 0 11H9"/></svg></button>
+      <button type="button" class="tool" id="reset" aria-label="Start with empty paper" title="Start again" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.3-5.4L20 9.3M20 4v5.3h-5.3"/></svg></button>
+    </div>
+    <button type="button" class="grow" id="grow" hidden>Grow it!</button>
+  </main>
+  <script type="module" src="site.js"></script>
+</body>
+</html>
