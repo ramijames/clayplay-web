@@ -222,7 +222,7 @@ function ready() {
 let hand = null;
 let growing = 0;
 const hint = () => { $('#hint').classList.toggle('off', !!(sketch.length || hand?.line || growing || beings.some((b) => b.made && !b.going))); };
-const tidyUp = () => { hint(); $('#grow').hidden = !sketch.length; $('#undo').disabled = $('#reset').disabled = !sketch.length && !beings.some((b) => b.made && !b.going); };
+const tidyUp = () => { hint(); $('#grow').disabled = !sketch.length; $('#undo').disabled = $('#reset').disabled = !sketch.length && !beings.some((b) => b.made && !b.going); };
 const refresh = () => { stage.renderer.shadowMap.needsUpdate = true; stage.redraw(); };
 canvas.addEventListener('pointerdown', (e) => {
   if (hand || !e.isPrimary || !document.documentElement.classList.contains('ready')) return;
