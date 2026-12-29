@@ -56,7 +56,10 @@ function fit() { const k = min(devicePixelRatio || 1, 2); ink.width = canvas.cli
 
 // ---- everybody on the paper. A script gives one pose for each step, twelve to the second.
 const scripts = new Set(), run = (g) => { scripts.add(g); return g; };
-function tick() {
+// The start takes two steps for each picture.
+let pace = 1;
+function tick() { for (let i = 0; i < pace; i++) step(); }
+function step() {
   for (const s of [...scripts]) if (s.next().done) scripts.delete(s);
   if (hand?.being) push(hand);
   for (const b of beings) if (b.d.group.visible) b.life.step();
@@ -73,7 +76,7 @@ const reach = (b) => max(abs(b.d.left), abs(b.d.right));
 function* go(b, to, speed) {
   b.life.freeze({}); const way = Math.sign(to - b.d.origin[0]) || 1, legs = b.d.legs.length > 0;
   for (let i = 0; (to - b.d.origin[0]) * way > 0; i++) {
-    const s = i % 4 < 2 ? 1 : -1, up = i % 2;
+    const n = Math.floor(i / pace), s = n % 4 < 2 ? 1 : -1, up = n % 2;      // each picture is a new pose, at every pace
     b.d.origin[0] += way * min(speed, abs(to - b.d.origin[0]) + 0.001); b.life.at[1] = (legs ? 0.07 : 0.16) * up;
     b.life.hold = { step: legs ? s * (up ? 0.6 : 1.1) : 0, lift: s * way * (up ? 1 : 0.3), lean: -way * 0.13 - s * 0.03, squash: up ? 1.05 : 0.94, sway: s * 0.5, look: [way, 0], mouth: speed > 0.14 ? 'oh' : 'smile' };
     yield;
@@ -131,7 +134,7 @@ function* land(b) {
 const LEG = 0.3;
 function tuck(b, k) { for (const { mesh } of b.legs) { mesh.visible = k > 0; mesh.scale.y = max(k, 0.01); mesh.position.y = b.hip * (1 - k); } }
 function* intro() {
-  stage.clock.fps = 24;                                    // the name runs at double speed, and the play after it at twelve
+  stage.clock.fps = 24; pace = 2;                          // the name runs at four times the speed of the play after it
   const mine = ++show, wide = canvas.clientWidth / canvas.clientHeight, two = wide < 1, rows = two ? [NAME.slice(0, 4), NAME.slice(4)] : [NAME];
   const gap = 0.33, width = max(...rows.map((r) => r.reduce((s, [c, , k = 1]) => s + FONT[c][0] * k + gap, -gap))), size = min(two ? 0.68 : 0.86, (half() * 2 - (two ? 0.45 : 1)) / width), leg = LEG * size, all = [];
   rows.forEach((row, r) => {
@@ -156,7 +159,7 @@ function* intro() {
   const cast = letters.map((l, k) => { const b = add(l.d, 3 + k * 5); b.legs = b.d.pieces.slice(-2); for (const p of b.d.pieces.slice(1, -2)) p.attach = null; for (const p of b.legs) p.mesh.visible = false; b.life.at[1] = l.base - leg; b.place = k; b.size = size; b.hip = leg + 0.05 * size; b.lines = l.lines; b.high = l.base > 1; return b; });
   for (const b of cast) { run((function* () { b.d.group.visible = true; b.life.play('born'); yield; for (const q of b.lines) inked.delete(q); paint(); })()); yield* wait(1); }
   for (const b of cast) yield* until(b);
-  if (calm) { yield* wait(30); for (const b of cast) { shelve(b); b.d.group.visible = true; tuck(b, 0); b.life.at[1] = -LEG * b.size; b.life.hold = { eyes: 0 }; b.life.step(); } settled(); stage.clock.fps = 12; ready(); yield* friends(mine, guests); return; }
+  if (calm) { yield* wait(30); for (const b of cast) { shelve(b); b.d.group.visible = true; tuck(b, 0); b.life.at[1] = -LEG * b.size; b.life.hold = { eyes: 0 }; b.life.step(); } settled(); stage.clock.fps = 12; pace = 1; ready(); yield* friends(mine, guests); return; }
   yield* wait(2);
   for (const b of cast) {                                  // legs, and what a surprise they are
     run((function* () {
@@ -181,7 +184,7 @@ function* intro() {
   last.life.freeze({ look: [0.4, 1], mouth: 'oh' }); yield* wait(10);
   last.life.hold = null; last.life.play('amazed'); yield* until(last);
   yield* go(last, half() + reach(last) + 0.4, 0.21); shelve(last); run(land(last)); while (!cast.every((b) => b.home)) yield;
-  stage.clock.fps = 12; settled(); ready(); yield* wait(10);
+  stage.clock.fps = 12; pace = 1; settled(); ready(); yield* wait(10);
   if (mine === show) yield* friends(mine, guests);
 }
 const dense = (l) => l.flatMap(([x, y], i) => { if (!i) return [[x, y]]; const [u, v] = l[i - 1], n = max(1, Math.ceil(hypot(x - u, y - v) / 0.03)); return Array.from({ length: n }, (_, k) => [u + (x - u) * (k + 1) / n, v + (y - v) * (k + 1) / n]); });

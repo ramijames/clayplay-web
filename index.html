@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="site.css">
   <link rel="modulepreload" href="clay.js">
   <link rel="preload" href="palette.webp" as="image">
-  <noscript><style>#load { display: none; } .say > *, .lumps i, .tool, .grow, footer { opacity: 1 !important; }</style></noscript>
+  <noscript><style>#load { display: none; } .say > *, .lumps i, .key, footer { opacity: 1 !important; }</style></noscript>
   <link rel="license" href="LICENSES.txt">
 </head>
 <body>
@@ -33,10 +33,12 @@
     </svg>
     <div class="tools">
       <div class="lumps" id="lumps" role="group" aria-label="Clay colors"></div>
-      <button type="button" class="tool" id="undo" aria-label="Undo" title="Undo" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 4.5 4 9l4.5 4.5M4.5 9H14a5.5 5.5 0 0 1 0 11H9"/></svg></button>
-      <button type="button" class="tool" id="reset" aria-label="Start with empty paper" title="Start again" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.3-5.4L20 9.3M20 4v5.3h-5.3"/></svg></button>
     </div>
-    <button type="button" class="grow" id="grow" disabled>Grow it!</button>
+    <div class="bar">
+      <button type="button" class="key" id="undo" disabled>Undo</button>
+      <button type="button" class="key" id="reset" disabled>Reset</button>
+      <button type="button" class="key grow" id="grow" disabled>Grow it!</button>
+    </div>
     <footer>
       <a href="mailto:support@miserablyemployed.com">support@miserablyemployed.com</a>
       <nav aria-label="Legal"><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a></nav>
