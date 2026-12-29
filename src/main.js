@@ -318,7 +318,6 @@ Object.keys(COLORS).forEach((name, n) => {
   b.innerHTML = '<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 13 10 18.5 20 6.5"/></svg></i>'; b.onclick = () => { choose(name); thup(0.5); }; lumps.append(b);
 });
 choose(color);
-$('#buy').onclick = (e) => { if (e.currentTarget.getAttribute('href') === '#') e.preventDefault(); };      // no address yet
 $('#grow').onclick = grow;
 // One step back: the last line, or the last creature if there are no lines.
 $('#undo').onclick = () => { if (sketch.length) { inked.delete(sketch.pop()); paint(); } else { const b = beings.findLast((q) => q.made && !q.going); if (b) leave(b); refresh(); } plop(); tidyUp(); };
