@@ -1,0 +1,59 @@
+/* The page for parents. It adds to page.css. */
+body { overflow-x: clip; }
+main.ages { max-width: none; padding: 0; }
+.band { --bg: #fff0d8; position: relative; padding: clamp(56px, 8vw, 112px) max(24px, env(safe-area-inset-left)) clamp(88px, 11vw, 150px); background: var(--bg) url(img/paper.webp) center / max(1366px, 100%); background-blend-mode: multiply; }
+/* Each band ends in a soft clay edge that lies on the next one. */
+.band + .band { margin-top: -44px; -webkit-mask: var(--edge) top / 1440px 48px repeat-x, linear-gradient(#000 0 0) 0 47px / 100% 100% no-repeat; mask: var(--edge) top / 1440px 48px repeat-x, linear-gradient(#000 0 0) 0 47px / 100% 100% no-repeat; }
+.band { --edge: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 48' preserveAspectRatio='none'%3E%3Cpath d='M0 26C130 2 250 4 390 20S640 46 800 30 1050 2 1190 10 1370 44 1440 26V48H0Z'/%3E%3C/svg%3E"); }
+.yellow { --bg: #ffd65c; } .pink { --bg: #ffb1c5; }
+.blue { --bg: #2c62a6; } .purple { --bg: #51398f; } .green { --bg: #2f6d3c; }
+.blue, .purple, .green { color: #fffaf0; }
+.row { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(36px, 6vw, 88px); align-items: center; max-width: 1160px; margin: 0 auto; }
+.row.flip .text { order: -1; }
+.row.flip { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
+.ages h1 { margin: 0; font-size: clamp(42px, 6.4vw, 78px); line-height: 1.02; }
+.ages h2 { margin: 0; font-size: clamp(31px, 4vw, 48px); line-height: 1.08; letter-spacing: -.012em; text-wrap: balance; }
+.ages p { margin-top: 18px; font-size: clamp(18px, 1.5vw, 20px); text-wrap: pretty; }
+.ages .big { font-size: clamp(20px, 2vw, 25px); line-height: 1.45; }
+.ages ul { margin-top: 22px; padding: 0; list-style: none; font-size: clamp(18px, 1.5vw, 20px); }
+.ages li { position: relative; padding-left: 38px; }
+.ages li + li { margin-top: 12px; }
+.ages li::before { content: ""; position: absolute; left: 0; top: .22em; width: 24px; height: 24px; background: url(img/heart.webp) center / contain no-repeat; }
+
+.top { padding-top: clamp(28px, 4vw, 48px); text-align: center; }
+.logo { display: inline-block; border-radius: 12px; }
+.logo img { display: block; width: clamp(150px, 16vw, 210px); height: auto; }
+.top h1 { margin-top: clamp(32px, 5vw, 60px); }
+.top .big { max-width: 31em; margin-inline: auto; }
+.crowd { display: flex; justify-content: center; align-items: flex-end; gap: clamp(2px, 1.6vw, 24px); max-width: 1120px; margin: clamp(32px, 5vw, 60px) auto 0; }
+.crowd img { flex: 0 1 auto; min-width: 0; height: auto; filter: drop-shadow(8px 12px 9px rgb(77 48 33 / .3)); transform-origin: 50% 100%; }
+
+.shot { position: relative; margin: 0; }
+.shot .screen { display: block; width: 100%; height: auto; filter: drop-shadow(12px 18px 16px rgb(40 22 14 / .34)); rotate: -1.6deg; }
+.flip .shot .screen { rotate: 1.6deg; }
+.shot .friend { position: absolute; bottom: -9%; height: auto; filter: drop-shadow(8px 12px 9px rgb(40 22 14 / .34)); transform-origin: 50% 100%; }
+.shot .left { left: -7%; } .shot .right { right: -6%; }
+.pair { display: grid; gap: 6px; }
+.pair .screen:nth-child(1) { width: 80%; }
+.pair .screen:nth-child(2) { width: 80%; margin: -14% 0 0 auto; rotate: 1.8deg; }
+
+.end { padding-bottom: 56px; text-align: center; }
+.end h2 { max-width: 16em; margin-inline: auto; }
+.end .mail { font-weight: 800; }
+.end nav { justify-content: center; margin-top: 64px; }
+
+/* Clay moves in small jumps, like a stop-motion film. */
+@media (prefers-reduced-motion: no-preference) {
+  .crowd img, .friend { animation: rock 1.8s steps(1) infinite; }
+  .crowd img:nth-child(even), .right { animation-duration: 2.3s; animation-delay: -.9s; }
+  .js .in { opacity: 0; translate: 0 44px; scale: .97; }
+  .js .in.here { opacity: 1; translate: none; scale: none; transition: opacity .5s ease-out, translate .8s cubic-bezier(.2, 1.4, .4, 1), scale .8s cubic-bezier(.2, 1.4, .4, 1); transition-delay: calc(var(--n, 0) * 80ms); }
+}
+@keyframes rock { 0%, 100% { transform: rotate(-1.2deg); } 25% { transform: rotate(.4deg) scaleY(.99); } 50% { transform: rotate(1.4deg); } 75% { transform: rotate(.2deg) scaleY(1.008); } }
+
+@media (max-width: 800px) {
+  .row, .row.flip { grid-template-columns: minmax(0, 1fr); max-width: 560px; }
+  .row .text, .row.flip .text { order: -1; }
+  .crowd img:nth-child(6) { display: none; }
+  .shot .left { left: -3%; } .shot .right { right: -3%; }
+}
