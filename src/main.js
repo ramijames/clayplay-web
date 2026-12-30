@@ -29,7 +29,9 @@ const set = {
 // ---- between the screen and the paper, which stands at z = 0
 const ray = new THREE.Raycaster(), v3 = new THREE.Vector3(), SHEET = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0), TABLE = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
 const aim = (x, y) => ray.setFromCamera(new THREE.Vector2((x / canvas.clientWidth) * 2 - 1, 1 - (y / canvas.clientHeight) * 2), stage.camera);
-const onSheet = (e) => { aim(e.clientX, e.clientY); const p = ray.ray.intersectPlane(SHEET, v3); return p ? [p.x, max(p.y, -1)] : [0, 0]; };
+/// The canvas scrolls with the page, so a place on the screen is not a place on it.
+const spot = (e) => { const r = canvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+const onSheet = (e) => { aim(...spot(e)); const p = ray.ray.intersectPlane(SHEET, v3); return p ? [p.x, max(p.y, -1)] : [0, 0]; };
 const toScreen = ([x, y]) => { v3.set(x, y, 0).project(stage.camera); return [(v3.x + 1) / 2 * canvas.clientWidth, (1 - v3.y) / 2 * canvas.clientHeight]; };
 const half = () => { aim(canvas.clientWidth, canvas.clientHeight * 0.7); return abs(ray.ray.intersectPlane(SHEET, v3)?.x ?? 3); };
 
@@ -112,9 +114,11 @@ const title = [], TALL = 1.66;
 const slots = () => { let x = 0; return NAME.map(([c, , k = 1]) => { const b = box(FONT[c][1][0]), at = x + (b[0] + b[2]) / 2 * k; x += FONT[c][0] * k + 0.3; return at; }).concat(x - 0.3); };
 function seat() {
   const [cx, feet] = toScreen([half() < 1.5 ? half() * 0.36 : 0, 0.02]), tall = feet - toScreen([0, 1.12])[1], h = $('#hint'); h.style.height = `${tall}px`; h.style.width = `${tall * 0.8}px`; h.style.transform = `translate(${cx - tall * 0.4}px, ${feet - tall * 0.973}px)`;
-  if (!title.length) return; const s = slots(), wide = s.at(-1), el = $('#again'); el.style.width = `${el.offsetHeight / TALL * (wide + 0.24)}px`;
-  const r = el.getBoundingClientRect(), at = (x, y) => { aim(x, y); return ray.ray.intersectPlane(SHEET, new THREE.Vector3()); }, low = at(r.left + r.width / 2, r.bottom), top = at(r.left + r.width / 2, r.top), unit = (top.y - low.y) / TALL;
-  for (const b of title) { b.seat.scale.setScalar(unit / b.size); b.seat.position.set(low.x + (s[b.place] - wide / 2) * unit, low.y, 0); }
+  if (!title.length) return; const s = slots(), wide = s.at(-1) + 0.24, el = $('#again'), row = 52, room = canvas.clientWidth - 2 * (row + 30); el.style.height = el.style.margin = '';
+  if (el.offsetHeight / TALL * wide > room) { const h = room / wide * TALL; el.style.height = `${h}px`; el.style.margin = `${(row - h) / 2}px 0`; }      // on a phone it sits between the two round buttons
+  el.style.width = `${el.offsetHeight / TALL * wide}px`;
+  const q = canvas.getBoundingClientRect(), b0 = el.getBoundingClientRect(), r = { left: b0.left - q.left, width: b0.width, top: b0.top - q.top, bottom: b0.bottom - q.top }, at = (x, y) => { aim(x, y); return ray.ray.intersectPlane(SHEET, new THREE.Vector3()); }, low = at(r.left + r.width / 2, r.bottom), top = at(r.left + r.width / 2, r.top); if (!low || !top) return; const unit = (top.y - low.y) / TALL;
+  for (const b of title) { b.seat.scale.setScalar(unit / b.size); b.seat.position.set(low.x + (s[b.place] - (wide - 0.24) / 2) * unit, low.y, 0); }
 }
 /// Off the paper, and on the shelf at the top. `land` lets it fall in to its place.
 function shelve(b) {
@@ -208,6 +212,11 @@ function* friends(mine, guests) {
     yield* wait(8);
   }
 }
+/// The window has a new size: a guest without a place leaves, and nobody stands outside.
+function gather() {
+  const h = half(); if (scripts.size) return;
+  for (const b of [...beings]) { if (b.guest && b.seed === CAST[1].seed && h < 1.5) leave(b); else if (abs(b.d.origin[0]) > h * 0.7) b.d.origin[0] = Math.sign(b.d.origin[0]) * h * 0.62; }
+}
 const free = (b) => { const life = alive(b.d, { seed: b.seed }); life.at = b.life.at; b.life = life; };
 
 const settled = () => document.documentElement.classList.add('clay');
@@ -232,7 +241,7 @@ canvas.addEventListener('pointerdown', (e) => {
   canvas.setPointerCapture(e.pointerId); const p = onSheet(e);
   const hit = sketch.some((l) => l.points.some((q) => hypot(q[0] - p[0], q[1] - p[1]) < 0.3)) ? null : touched(e);
   if (hit) { grab(e, hit); return; }
-  const line = { points: [p], hex: COLORS[color], fill: 0 }; hand = { id: e.pointerId, line }; inked.add(line); hint();
+  const line = { points: [p], hex: COLORS[color], fill: 0 }; hand = { id: e.pointerId, line, x: e.clientX, y: e.clientY, at: e.timeStamp }; inked.add(line); hint();
 });
 canvas.addEventListener('pointermove', (e) => {
   if (hand?.id !== e.pointerId) return;
@@ -242,6 +251,8 @@ canvas.addEventListener('pointermove', (e) => {
 const up = (e) => {
   if (hand?.id !== e.pointerId) return; const h = hand; hand = null;
   if (h.being) { release(h); return; }
+  // A quick flick up on the empty paper is somebody who wants to see the rest of the page.
+  if (e.pointerType === 'touch' && !sketch.length && e.timeStamp - h.at < 400 && h.y - e.clientY > 110 && abs(e.clientX - h.x) < (h.y - e.clientY) * 0.3) { inked.delete(h.line); paint(); hint(); $('#film').scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }); return; }
   const l = h.line, span = l.points.reduce((s, p, i) => (i ? s + hypot(p[0] - l.points[i - 1][0], p[1] - l.points[i - 1][1]) : 0), 0);
   if (span < 0.08) {                                       // a tap on the drawing is a dot, for an eye
     const [x, y] = l.points[0]; if (!sketch.some((q) => q.points.some((p) => hypot(p[0] - x, p[1] - y) < 0.7))) { inked.delete(l); paint(); hint(); return; }
@@ -249,10 +260,12 @@ const up = (e) => {
   }
   l.closed = isClosed(l.points); sketch.push(l); tidyUp(); paint();
 };
-canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
+canvas.addEventListener('pointerup', up);
+// The browser took the finger to scroll with it: the line that it began is not a drawing.
+canvas.addEventListener('pointercancel', (e) => { if (hand?.id !== e.pointerId || hand.being) { up(e); return; } inked.delete(hand.line); hand = null; paint(); tidyUp(); });
 
 function touched(e) {
-  aim(e.clientX, e.clientY); const hit = ray.intersectObjects(beings.filter((b) => b.d.group.visible && !b.going).map((b) => b.d.group), true)[0]; if (!hit) return null;
+  aim(...spot(e)); const hit = ray.intersectObjects(beings.filter((b) => b.d.group.visible && !b.going).map((b) => b.d.group), true)[0]; if (!hit) return null;
   let o = hit.object; while (o && !beings.some((b) => b.d.group === o)) o = o.parent;
   return { being: beings.find((b) => b.d.group === o), hit };
 }
@@ -311,7 +324,7 @@ function* raise(lines) {
 }
 
 // ---- the page
-const lump = blob(canvas, { still: calm, ground: () => toScreen([0, 0])[1] });
+const lump = blob(canvas, { still: calm, ground: () => toScreen([0, 0])[1] + canvas.getBoundingClientRect().top });
 function choose(name) { color = name; for (const b of lumps.children) b.ariaPressed = String(b.dataset.name === name); lump.wear(Object.keys(COLORS).indexOf(name), '#' + COLORS[name].toString(16).padStart(6, '0')); }
 Object.keys(COLORS).forEach((name, n) => {
   const b = document.createElement('button'); b.type = 'button'; b.ariaLabel = `${name} clay`; b.dataset.name = name; b.style.setProperty('--n', n); b.classList.toggle('pale', name === 'white' || name === 'yellow');
@@ -333,7 +346,10 @@ $('#again').onclick = () => {
 };
 try {
   stage = await mountStage({ scene: set, canvas, maxPixels: 3.2e6 });
-  fit(); addEventListener('resize', () => requestAnimationFrame(() => { fit(); seat(); refresh(); }));
+  fit(); let size = [canvas.clientWidth, canvas.clientHeight].join();
+  addEventListener('resize', () => requestAnimationFrame(() => { const now = [canvas.clientWidth, canvas.clientHeight].join(); if (now === size) return; size = now; fit(); seat(); gather(); refresh(); }));
+  // Out of sight, the clay rests.
+  if (!calm) new IntersectionObserver(([e]) => { if (e.isIntersecting) stage.play(); else stage.pause(); }).observe(canvas);
   // One creature nobody sees gets the shaders ready while the loader is up. It stays, or they are thrown away.
   const strokes = [{ points: arc(0, 0.6, 0.3, 0.3, 0, 355), color: COLORS.red }], job = commission({ seed: 1 }, strokes); await job.done;
   const d = doodle([], { seed: 1 }), life = alive(d, { seed: 1, calm: true }); press(d, strokes[0], job.works[0]); stage.scene.add(d.group); life.freeze({ shut: 0.5 }); life.step(); refresh(); d.group.visible = false; refresh();

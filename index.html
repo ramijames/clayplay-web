@@ -9,43 +9,122 @@
   <link rel="icon" href="icon.png">
   <link rel="apple-touch-icon" href="icon.png">
   <link rel="preload" href="fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="parts.css">
   <link rel="stylesheet" href="site.css">
+  <script>document.documentElement.classList.add("js")</script>
   <link rel="modulepreload" href="clay.js">
   <link rel="preload" href="palette.webp" as="image">
-  <noscript><style>#load { display: none; } .say > *, .lumps i, .key, footer { opacity: 1 !important; }</style></noscript>
+  <noscript><style>#load { display: none; } .say > *, .lumps i, .key, .more, .round { opacity: 1 !important; visibility: visible !important; }</style></noscript>
   <link rel="license" href="LICENSES.txt">
 </head>
-<body>
-  <canvas id="set" aria-label="Paper. Draw a shape with your finger or your mouse, and it grows into a clay creature."></canvas>
-  <canvas id="ink" aria-hidden="true"></canvas>
-  <div id="load" role="status" aria-label="Loading"><i class="shade"></i><i class="ball"><b></b><b></b><u></u></i></div>
+<body class="front">
+  <!-- buttons -->
+  <button type="button" class="round" id="menu" aria-haspopup="dialog" aria-label="Menu"><i></i><i></i><i></i></button>
+  <a class="round mail" href="mailto:support@miserablyemployed.com" aria-label="Support. Write an email to us"><svg viewBox="0 0 36 27" aria-hidden="true"><rect width="36" height="27" rx="5"/><path d="M5.500 6.500 15.600 14.500Q18 16.300 20.400 14.500L30.500 6.500"/></svg></a>
+<!-- /buttons -->
   <main>
-    <div class="say">
-      <button type="button" class="name" id="again" aria-label="ClayPlay. Play the start again"><span style="color:#e2452f">C</span><span style="color:#ee8420">l</span><span style="color:#e3a512">a</span><span style="color:#4f9f3a">y</span><span style="color:#3a86d8">P</span><span style="color:#7f4c98">l</span><span style="color:#ea6b96">a</span><span style="color:#e2452f">y</span></button>
-      <h1>Draw new friends</h1>
-      <p>ClayPlay is a clay toy for iPad. Draw a shape, and it grows into a creature that walks, plays and makes friends.</p>
-      <p class="soon">Coming soon to your iPad</p>
-      <!-- When the app is in the store: put its App Store address in href, use this button again and delete the line above.
-      <a class="buy" id="buy" href="#">Buy on the App Store <span>$14.99</span></a>
-      -->
-    </div>
-    <svg class="hint" id="hint" viewBox="0 0 240 300" aria-hidden="true">
-      <g class="dots"><path d="M70 128C40 60 58 18 80 18C104 18 106 70 106 104Q120 100 134 104C134 70 136 18 160 18C182 18 200 60 170 128C206 160 206 232 165 249Q120 262 75 249C34 232 34 160 70 128Z"/><path d="M95 262V292M145 262V292M36 192 12 164M204 192 228 164"/></g>
-      <text x="120" y="188">Draw me!</text>
-    </svg>
-    <div class="tools">
-      <div class="lumps" id="lumps" role="group" aria-label="Clay colors"></div>
-    </div>
-    <div class="bar">
-      <button type="button" class="key" id="undo" disabled>Undo</button>
-      <button type="button" class="key" id="reset" disabled>Reset</button>
-      <button type="button" class="key grow" id="grow" disabled>Grow it!</button>
-    </div>
-    <footer>
-      <a href="mailto:support@miserablyemployed.com">Support</a>
-      <nav aria-label="Pages"><a href="for-parents/">For parents</a><a href="terms/">Terms</a><a href="privacy/">Privacy</a></nav>
-    </footer>
+    <section class="hero" id="top">
+      <canvas id="set" aria-label="Paper. Draw a shape with your finger or your mouse, and it grows into a clay creature."></canvas>
+      <canvas id="ink" aria-hidden="true"></canvas>
+      <div id="load" role="status" aria-label="Loading"><i class="shade"></i><i class="ball"><b></b><b></b><u></u></i></div>
+      <div class="over">
+        <div class="grip"></div>
+        <div class="say">
+          <button type="button" class="name" id="again" aria-label="ClayPlay. Play the start again"><span style="color:#e2452f">C</span><span style="color:#ee8420">l</span><span style="color:#e3a512">a</span><span style="color:#4f9f3a">y</span><span style="color:#3a86d8">P</span><span style="color:#7f4c98">l</span><span style="color:#ea6b96">a</span><span style="color:#e2452f">y</span></button>
+          <h1>Draw new friends</h1>
+          <p>ClayPlay is a clay toy for iPad. Draw a shape, and it grows into a creature that walks, plays and makes friends.</p>
+          <p class="soon">Coming soon to your iPad</p>
+          <!-- When the app is in the store: put its App Store address in href, use this button again and delete the line above.
+          <a class="buy" id="buy" href="#">Buy on the App Store <span>$14.99</span></a>
+          -->
+        </div>
+        <svg class="hint" id="hint" viewBox="0 0 240 300" aria-hidden="true">
+          <g class="dots"><path d="M70 128C40 60 58 18 80 18C104 18 106 70 106 104Q120 100 134 104C134 70 136 18 160 18C182 18 200 60 170 128C206 160 206 232 165 249Q120 262 75 249C34 232 34 160 70 128Z"/><path d="M95 262V292M145 262V292M36 192 12 164M204 192 228 164"/></g>
+          <text x="120" y="188">Draw me!</text>
+        </svg>
+        <div class="tools">
+          <div class="lumps" id="lumps" role="group" aria-label="Clay colors"></div>
+        </div>
+        <div class="bar">
+          <button type="button" class="key" id="undo" disabled>Undo</button>
+          <button type="button" class="key" id="reset" disabled>Reset</button>
+          <button type="button" class="key grow" id="grow" disabled>Grow it!</button>
+        </div>
+        <a class="more" href="#film">See more <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3V16M4.500 11 10 16.500 15.500 11"/></svg></a>
+      </div>
+    </section>
+
+    <section class="band film blue" id="film">
+      <div class="edge" aria-hidden="true"><svg><path/></svg><i></i></div>
+      <h2 class="in">Watch a drawing wake up</h2>
+      <p class="in">Everything in this film is the real app.</p>
+      <div class="ipad in">
+        <div class="glass"><video id="movie" src="film.mp4" poster="img/film.webp" width="1200" height="900" muted loop playsinline preload="none" aria-label="A film of ClayPlay. A child draws a clay creature on a beach, visits other worlds, looks after a pet and plays a game."></video></div>
+        <img src="img/bunny.webp" width="453" height="560" alt="" class="friend left"><img src="img/dino.webp" width="502" height="560" alt="" class="friend right">
+      </div>
+    </section>
+
+    <section class="band part yellow" id="create">
+      <div class="edge" aria-hidden="true"><svg><path/></svg><i></i></div>
+      <div class="lead in"><img src="img/createcircle.webp" width="640" height="640" alt="" loading="lazy"><div><h2>Create</h2><p>Your child draws a friend, and it comes to life. Then they build a world around it.</p></div></div>
+      <div class="shots">
+        <figure class="in" style="--n:0"><img src="img/grown.webp" width="1300" height="991" alt="A clay beach. An orange clay creature with long ears stands in the sand." loading="lazy"><figcaption>Draw any shape. It fills with clay, opens its eyes and walks away.</figcaption></figure>
+        <figure class="in" style="--n:1"><img src="img/castle.webp" width="1300" height="991" alt="A clay castle with a throne. Five clay creatures and a dragon stand in front of it." loading="lazy"><figcaption>Twelve worlds to fill, from a castle to the moon. Add hats, snacks, music and snow.</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="band part sky flip" id="play">
+      <div class="edge" aria-hidden="true"><svg><path/></svg><i></i></div>
+      <div class="lead in"><img src="img/playcircle.webp" width="640" height="640" alt="" loading="lazy"><div><h2>Play</h2><p>Four silly games to play with your pet. They start easy and get harder, one level at a time.</p></div></div>
+      <div class="shots">
+        <figure class="in" style="--n:0"><img src="img/pond.webp" width="1300" height="991" alt="A game. A red clay creature sits on a lily pad between clay alligators." loading="lazy"><figcaption>Hop across the lily pads, and stay away from the alligators.</figcaption></figure>
+        <figure class="in" style="--n:1"><img src="img/games.webp" width="1300" height="991" alt="Four small clay pictures: lily pads, a mole garden, a maze and a wall of bricks." loading="lazy"><figcaption>Boop the mole, find the way out of the maze, or bounce through a wall of bricks.</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="band part pink" id="pet">
+      <div class="edge" aria-hidden="true"><svg><path/></svg><i></i></div>
+      <div class="lead in"><img src="img/petcircle.webp" width="640" height="640" alt="" loading="lazy"><div><h2>Pet</h2><p>One special friend to look after. It is happy to see your child each day.</p></div></div>
+      <div class="shots">
+        <figure class="in" style="--n:0"><img src="img/feed.webp" width="1300" height="991" alt="A room with a bath and a basket. A red clay pet eats a piece of pizza." loading="lazy"><figcaption>It shows what it wants: a snack, a game, a bath or a nap.</figcaption></figure>
+        <figure class="in" style="--n:1"><img src="img/hello.webp" width="1300" height="991" alt="The first screen of the app with Create, Play and Pet. The pet walks below them." loading="lazy"><figcaption>It walks around on the first screen and waits for your child.</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="band parents green" id="parents">
+      <div class="edge" aria-hidden="true"><svg><path/></svg><i></i></div>
+      <div class="words">
+        <h2 class="in">An app parents can trust</h2>
+        <div class="in"><h3>No ads</h3><p>Nobody tries to sell your child anything.</p></div>
+        <div class="in"><h3>No in-app purchases</h3><p>You buy ClayPlay once, and everything is in it.</p></div>
+        <div class="in"><h3>Your child’s privacy comes first</h3><p>No account, no name and no tracking. Drawings stay on the iPad, or go to your own iCloud if you turn that on. We never see them.</p></div>
+        <a class="key in" href="for-parents/">Read more for parents</a>
+      </div>
+    </section>
   </main>
+  <!-- ending -->
+  <footer class="band paper">
+    <div class="edge" aria-hidden="true"><svg><path/></svg><i></i></div>
+    <div class="stand" aria-hidden="true"><span style="--x:10.400%;--w:9.200%"><img src="/img/bean.webp" width="371" height="560" alt=""></span><span style="--x:21.200%;--w:13.100%"><img src="/img/cat.webp" width="601" height="560" alt=""></span><span class="wide" style="--x:36.100%;--w:6.200%"><img src="/img/pink.webp" width="336" height="560" alt=""></span><span class="wide" style="--x:44.400%;--w:12.800%"><img src="/img/blue.webp" width="544" height="560" alt=""></span><span class="big" style="--x:66.700%;--w:22.300%"><img src="/img/many.webp" width="427" height="560" alt=""><img class="heart" src="/img/heart.webp" width="300" height="263" alt=""></span></div>
+    <div class="ends">
+      <div class="who"><a href="/"><img src="/img/logo.webp" width="1200" height="209" alt="ClayPlay, back to the top"></a><p>Coming soon to your iPad</p></div>
+      <nav aria-label="See the app"><h2>See the app</h2><a href="/#create">Create</a><a href="/#play">Play</a><a href="/#pet">Pet</a></nav>
+      <nav aria-label="Help"><h2>Help</h2><a href="/for-parents/">For parents</a><a href="mailto:support@miserablyemployed.com">Support</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a></nav>
+      <p class="legal">© 2026 MISERABLYEMPLOYED, LLC</p>
+    </div>
+  </footer>
+  <dialog id="sheet" aria-label="Menu">
+    <div class="sheet">
+      <button type="button" class="round open" id="shut" aria-label="Close the menu"><i></i><i></i><i></i></button>
+      <img class="small" src="/img/logo.webp" width="1200" height="209" alt="">
+      <a class="round mail small" href="mailto:support@miserablyemployed.com" aria-label="Support. Write an email to us"><svg viewBox="0 0 36 27" aria-hidden="true"><rect width="36" height="27" rx="5"/><path d="M5.500 6.500 15.600 14.500Q18 16.300 20.400 14.500L30.500 6.500"/></svg></a>
+      <ul><li style="--n:0"><a href="/#film"><img src="/img/bunny.webp" width="453" height="560" alt="">See the film</a></li><li style="--n:1"><a href="/#create"><img src="/img/createcircle.webp" width="640" height="640" alt="">Create</a></li><li style="--n:2"><a href="/#play"><img src="/img/playcircle.webp" width="640" height="640" alt="">Play</a></li><li style="--n:3"><a href="/#pet"><img src="/img/petcircle.webp" width="640" height="640" alt="">Pet</a></li><li style="--n:4"><a href="/for-parents/"><img src="/img/heart.webp" width="300" height="263" alt="">For parents</a></li></ul>
+      <p><a href="mailto:support@miserablyemployed.com">Support</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a></p>
+      <div class="gang" aria-hidden="true"><img src="/img/many.webp" width="427" height="560" alt=""><img src="/img/cat.webp" width="601" height="560" alt=""><img src="/img/pink.webp" width="336" height="560" alt=""></div>
+    </div>
+  </dialog>
+  <script type="module" src="/page.js"></script>
+<!-- /ending -->
   <script type="module" src="site.js"></script>
 </body>
 </html>
