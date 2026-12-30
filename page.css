@@ -11,3 +11,10 @@ li + li { margin-top: 6px; }
 a { color: inherit; text-underline-offset: 3px; }
 a:focus-visible { outline: 3px solid #4d3021; outline-offset: 3px; border-radius: 4px; }
 nav { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 56px; font-size: 16px; }
+
+/* The releases */
+article { margin-top: 56px; scroll-margin-top: 24px; } article + article { margin-top: 72px; }
+article:last-of-type { margin-bottom: 48px; }
+article h2 { margin: 0; font-size: clamp(27px, 4.4vw, 34px); letter-spacing: -.01em; }
+.when { margin-top: 4px; font-weight: 800; color: #1f63b0; }
+article img { display: block; width: 100%; height: auto; margin: 22px 0 24px; border-radius: 24px; }

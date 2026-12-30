@@ -8,4 +8,5 @@ One static page for ClayPlay, the clay toy for iPad. The iPad app is in a differ
 - The menu and the footer of all pages are in `src/parts.html`. `pnpm build` writes them into each page. Their styles are in `parts.css`.
 - `film.mp4` is the App Store film without its intro and without sound.
 - `terms/` and `privacy/` are plain pages with `page.css` and `parts.css`. Change the date in them when you change the text.
+- `releases/` lists what is new in each version of the app. Add the newest version at the top.
 - The licenses of the parts from other projects are in `LICENSES.txt`.
